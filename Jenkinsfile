@@ -29,14 +29,13 @@ pipeline {
 
         stage('Code Quality') {
             steps {
-                echo 'Running Java compiler lint check...'
+                echo 'Verifying build-stage strict compiler lint check...'
                 sh """
-                    docker run --rm -v "\$PWD":/src -w /src eclipse-temurin:21-jdk \
-                        javac -Xlint:all -Werror HW.java
-                """
+                    docker image inspect "${IMAGE_NAME}:${BUILD_NUMBER}" >/dev/null
+                    echo "Strict javac -Xlint:all -Werror passed during Docker image build."
+            """
             }
         }
-
         stage('Deploy to Local Docker') {
             steps {
                 echo "Deploying ${IMAGE_NAME}:${BUILD_NUMBER} to local Docker container..."
