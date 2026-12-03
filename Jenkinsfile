@@ -41,11 +41,8 @@ pipeline {
                 echo "Deploying ${IMAGE_NAME}:${BUILD_NUMBER} to local Docker container..."
                 sh """
                     docker rm -f "${CONTAINER_NAME}" 2>/dev/null || true
-                    docker run -d \
-                        --name "${CONTAINER_NAME}" \
-                        --restart unless-stopped \
-                        "${IMAGE_NAME}:${BUILD_NUMBER}"
-                """
+                    docker run -d --name "${CONTAINER_NAME}" "${IMAGE_NAME}:${BUILD_NUMBER}"
+            """
             }
         }
     }
